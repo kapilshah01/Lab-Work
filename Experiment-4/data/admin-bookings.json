@@ -1,0 +1,30 @@
+[
+  {
+    "customerId": "CUST-00001",
+    "customerName": "Kapil Shah",
+    "phone": "9876543210",
+    "hallDimension": {
+      "length": 50,
+      "breadth": 40
+    },
+    "tables": 1,
+    "chairsPerTable": 8,
+    "totalChairs": 8,
+    "eventDate": "2026-11-01",
+    "tableShape": "round",
+    "remarks": "Yes",
+    "layout": {
+      "hallLength": 30,
+      "hallBreadth": 20,
+      "numberOfTables": 5,
+      "chairsPerTable": 8,
+      "totalChairs": 40,
+      "tableShape": "round",
+      "columns": 3,
+      "rows": 2
+    },
+    "createdAt": "2026-11-13T07:09:53.605Z",
+    "editCount": 1,
+    "updatedAt": "2026-11-13T07:12:52.587Z"
+  }
+]

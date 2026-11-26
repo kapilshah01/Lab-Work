@@ -1,0 +1,26 @@
+{
+  "name": "grand-table-backend-programming",
+  "version": "1.0.0",
+  "description": "Grand Table - Dining Hall Booking & Management System (Experiments 1, 2, 3, and 4 React.js)",
+  "scripts": {
+    "start:exp2": "node Experiment-2/server.js",
+    "start:exp3": "node Experiment-3/server.js",
+    "start:exp4": "node Experiment-4/server.js",
+    "reset": "node reset-empty-json.js",
+    "seed": "node seed-5-clean-records.js",
+    "verify": "node test-full-flow.js"
+  },
+  "keywords": [
+    "express",
+    "nodejs",
+    "grand-table",
+    "hall-management"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Table - Arrangement Planner (Experiment 1)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="brand">
+            <h1>Grand Table</h1>
+            <p>Dining Hall Table Arrangement Planner &bull; Experiment 1</p>
+        </div>
+        <div class="drawing-info">
+            <span>DRAWING NO. GT-EXP01</span>
+            <span>SCALE &mdash; AUTO-FIT</span>
+            <span>CLIENT-SIDE ONLY</span>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <!-- =========================================
+             INPUT PANEL
+        ========================================== -->
+        <section class="input-panel">
+            <h2>ROOM &amp; BOOKING INPUT</h2>
+
+            <div class="field">
+                <label for="customerName">CUSTOMER NAME</label>
+                <input type="text" id="customerName" placeholder="Enter customer name">
+                <span id="nameError" class="field-error"></span>
+            </div>
+
+            <div class="field">
+                <label for="phone">PHONE NUMBER</label>
+                <input type="tel" id="phone" placeholder="Enter 10-digit mobile number" maxlength="15">
+                <span id="phoneError" class="field-error"></span>
+            </div>
+
+            <div class="two-inputs">
+                <div class="field">
+                    <label for="hallLength">HALL LENGTH (FT)</label>
+                    <input type="number" id="hallLength" min="1" step="0.1" value="30">
+                    <span id="lengthError" class="field-error"></span>
+                </div>
+
+                <div class="field">
+                    <label for="hallBreadth">HALL BREADTH (FT)</label>
+                    <input type="number" id="hallBreadth" min="1" step="0.1" value="20">
+                    <span id="breadthError" class="field-error"></span>
+                </div>
+            </div>
+
+            <div class="two-inputs">
+                <div class="field">
+                    <label for="numberOfTables">NUMBER OF TABLES</label>
+                    <input type="number" id="numberOfTables" min="1" value="5">
+                </div>
+
+                <div class="field">
+                    <label for="chairsPerTable">CHAIRS PER TABLE</label>
+                    <input type="number" id="chairsPerTable" min="1" max="12" value="6">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="eventDate">EVENT DAY / DATE</label>
+                <input type="date" id="eventDate">
+                <span id="dateError" class="field-error"></span>
+            </div>
+
+            <div class="field">
+                <label for="tableShape">TABLE SHAPE</label>
+                <select id="tableShape">
+                    <option value="round">Round</option>
+                    <option value="square">Square</option>
+                    <option value="rectangular">Rectangular</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>REMARKS</label>
+                <div class="remarks-options">
+                    <label class="radio-label">
+                        <input type="radio" name="remarks" value="Yes" checked> Yes
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="remarks" value="No"> No
+                    </label>
+                </div>
+            </div>
+
+            <button type="button" id="drawButton" class="draw-button">
+                Draw Arrangement
+            </button>
+
+            <!-- SUMMARY -->
+            <div class="room-summary">
+                <div class="summary-row">
+                    <span>Room Dimensions:</span>
+                    <strong id="roomSize">--</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Grid Matrix:</span>
+                    <strong id="gridSize">--</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Tables Drawn:</span>
+                    <strong id="tablesDrawn">--</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Total Chairs:</span>
+                    <strong id="chairsProvided">--</strong>
+                </div>
+                <p id="fitMessage" class="fit-message">
+                    Enter booking details and click Draw Arrangement.
+                </p>
+            </div>
+        </section>
+
+        <!-- =========================================
+             FLOOR PLAN
+        ========================================== -->
+        <section class="floor-section">
+            <div class="floor-heading">
+                <div>
+                    <h2>VIRTUAL FLOOR PLAN</h2>
+                    <p>Auto-generated dining hall arrangement preview</p>
+                </div>
+                <div id="planStatus" class="plan-status">WAITING</div>
+            </div>
+
+            <div class="dimension-top">
+                <span id="topDimension">-- ft</span>
+            </div>
+
+            <div class="plan-wrapper">
+                <div class="dimension-side">
+                    <span id="sideDimension">-- ft</span>
+                </div>
+
+                <div id="floorPlan" class="floor-plan">
+                    <div class="empty-plan-notice">Floor plan preview will render here</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

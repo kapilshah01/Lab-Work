@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Table - Admin Panel (Experiment 3 & 4 - React.js Integration)</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- TOP HEADER -->
+    <header class="admin-header">
+        <div class="brand-section">
+            <div class="logo-mark">GT</div>
+            <div>
+                <h1>Grand Table</h1>
+                <p class="subtitle">Admin Panel &bull; Experiment 3 &amp; 4 (React.js State &amp; Props)</p>
+            </div>
+        </div>
+        <div class="system-badge">
+            Module 4 PPT: Slides 13 &amp; 15
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+
+        <!-- DASHBOARD SUMMARY CARDS -->
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-icon">📋</div>
+                <div class="metric-data">
+                    <span class="metric-label">Total Registrations</span>
+                    <strong class="metric-value" id="totalBookings">0</strong>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">📅</div>
+                <div class="metric-data">
+                    <span class="metric-label">Today's Bookings</span>
+                    <strong class="metric-value" id="todayBookings">0</strong>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">🪑</div>
+                <div class="metric-data">
+                    <span class="metric-label">Total Tables</span>
+                    <strong class="metric-value" id="totalTables">0</strong>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon">👥</div>
+                <div class="metric-data">
+                    <span class="metric-label">Total Chairs</span>
+                    <strong class="metric-value" id="totalChairs">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTROLS & SEARCH BAR -->
+        <section class="controls-panel">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Search by Customer ID, Name, or Phone..."
+                    autocomplete="off"
+                >
+                <button type="button" id="searchBtn" class="btn btn-primary">Search</button>
+                <button type="button" id="clearSearchBtn" class="btn btn-secondary">Clear</button>
+            </div>
+
+            <div class="action-box">
+                <button type="button" id="addNewBookingBtn" class="btn btn-primary" title="Add new registration directly to Experiment 3 JSON">
+                    <span>➕</span> Add Booking
+                </button>
+                <button type="button" id="importBtn" class="btn btn-import" title="Import newly added bookings from Experiment-2 without overwriting your edits">
+                    <span>📥</span> Import New Bookings
+                </button>
+                <button type="button" id="refreshBtn" class="btn btn-refresh">
+                    <span class="refresh-icon">🔄</span> Refresh
+                </button>
+            </div>
+        </section>
+
+        <!-- STATUS / ALERT NOTIFICATION -->
+        <div id="alertBanner" class="alert-banner hidden"></div>
+
+        <!-- REGISTRATIONS TABLE -->
+        <section class="table-section">
+            <div class="table-header-title">
+                <h2>Admin Registrations (<span class="code-tag">admin-bookings.json</span>)</h2>
+                <span class="badge" id="recordCountBadge">0 records</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Customer ID</th>
+                            <th>Customer Name</th>
+                            <th>Phone</th>
+                            <th>Hall Dimension</th>
+                            <th>Tables</th>
+                            <th>Chairs / Table</th>
+                            <th>Booking Date</th>
+                            <th>Remarks</th>
+                            <th>Table Shape</th>
+                            <th>Edit Count</th>
+                            <th>Custom Fields</th>
+                            <th>Created At</th>
+                            <th class="actions-col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody">
+                        <tr>
+                            <td colspan="13" class="loading-state">Loading registrations from admin-bookings.json...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================= -->
+    <!-- EDIT / ALTER MODAL FORM WITH DYNAMIC KEYS               -->
+    <!-- ======================================================= -->
+    <div id="editModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-box modal-box-large">
+            <div class="modal-header">
+                <h3>Edit Registration &amp; Manage Dynamic Fields</h3>
+                <button type="button" class="close-btn" id="closeEditModalBtn" aria-label="Close">&times;</button>
+            </div>
+
+            <form id="editBookingForm" class="modal-form" novalidate>
+                <!-- Read-Only Primary Key -->
+                <div class="form-group">
+                    <label for="editCustomerId">Customer ID (Primary Key - Locked)</label>
+                    <input type="text" id="editCustomerId" readonly class="input-locked">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="editCustomerName">Customer Name / Username (Locked - Read Only)</label>
+                        <input type="text" id="editCustomerName" readonly class="input-locked" title="Username / Customer Name is locked and cannot be updated">
+                    </div>
+
+                    <div class="form-group flex-1">
+                        <label for="editPhone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="editPhone" required placeholder="10-digit number" maxlength="15">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="editHallLength">Hall Length (ft)</label>
+                        <input type="number" id="editHallLength" min="1" step="0.1" placeholder="Length">
+                    </div>
+
+                    <div class="form-group flex-1">
+                        <label for="editHallBreadth">Hall Breadth (ft)</label>
+                        <input type="number" id="editHallBreadth" min="1" step="0.1" placeholder="Breadth">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="editNumberOfTables">Number of Tables</label>
+                        <input type="number" id="editNumberOfTables" min="1" placeholder="e.g. 5">
+                    </div>
+
+                    <div class="form-group flex-1">
+                        <label for="editChairsPerTable">Chairs per Table</label>
+                        <input type="number" id="editChairsPerTable" min="1" placeholder="e.g. 8">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="editEventDate">Booking Date</label>
+                        <input type="date" id="editEventDate">
+                    </div>
+
+                    <div class="form-group flex-1">
+                        <label for="editTableShape">Table Shape</label>
+                        <select id="editTableShape">
+                            <option value="round">Round</option>
+                            <option value="square">Square</option>
+                            <option value="rectangular">Rectangular</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editRemarks">Remarks</label>
+                    <select id="editRemarks">
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+
+                <!-- ===============================================
+                     DYNAMIC NEW FIELDS / KEYS SECTION
+                ================================================ -->
+                <div class="custom-fields-panel">
+                    <h4>Dynamic Custom Fields (Arbitrary Keys)</h4>
+                    <p class="custom-fields-hint">Add any new key-value pairs (e.g. Age, Email, Address, Gender, VIP Tier):</p>
+
+                    <div class="add-field-row">
+                        <input type="text" id="newFieldKey" placeholder="Field / Key (e.g. Age, Email, Address)">
+                        <input type="text" id="newFieldValue" placeholder="Value (e.g. 21, kapil@gmail.com)">
+                        <button type="button" id="addFieldBtn" class="btn btn-add-field">+ Add Field</button>
+                    </div>
+
+                    <div id="customFieldsContainer" class="custom-fields-list">
+                        <!-- Populated dynamically with key-value entries -->
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-save" id="saveEditBtn">Save Changes to Admin File</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- VIEW DETAILS MODAL                                      -->
+    <!-- ======================================================= -->
+    <div id="viewModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-box modal-box-large">
+            <div class="modal-header">
+                <h3>Booking Details &amp; Custom Fields</h3>
+                <button type="button" class="close-btn" id="closeViewModalBtn" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <h4 class="section-title">Standard Registration Details</h4>
+                <div class="details-grid" id="viewDetailsContainer">
+                    <!-- Populated dynamically via JavaScript -->
+                </div>
+
+
+                
+                <h4 class="section-title">Dynamic Custom Fields</h4>
+                <div class="details-grid" id="viewCustomFieldsContainer">
+                    <!-- Populated dynamically via JavaScript -->
+                </div>
+
+                <div class="layout-section">
+                    <h4>Saved Layout Data</h4>
+                    <div id="layoutDetailsContainer" class="layout-content">
+                        <!-- Populated dynamically via JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions right-align">
+                <button type="button" class="btn btn-secondary" id="closeViewBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- EDIT COUNT / PROFILE EDIT HISTORY MODAL                 -->
+    <!-- ======================================================= -->
+    <div id="editCountModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Customer Profile Edit Count</h3>
+                <button type="button" class="close-btn" id="closeEditCountModalBtn" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="edit-count-card">
+                    <div class="edit-count-icon">📊</div>
+                    <div class="edit-count-display">
+                        <span class="count-number" id="modalEditCountNumber">0</span>
+                        <span class="count-subtitle">Total Profile Edits</span>
+                    </div>
+                </div>
+
+                <div class="details-grid single-col">
+                    <div class="detail-item">
+                        <div class="label">Customer</div>
+                        <div class="value" id="modalEditCountName">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="label">Customer ID</div>
+                        <div class="value cell-id" id="modalEditCountId">-</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="label">Total Profile Edits</div>
+                        <div class="value" style="color: var(--accent-gold); font-weight: 700;" id="modalEditCountTotal">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions right-align">
+                <button type="button" class="btn btn-secondary" id="closeEditCountBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- PERSONALIZED THANK-YOU MODAL                            -->
+    <!-- ======================================================= -->
+    <div id="thankYouModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-box modal-box-thankyou">
+            <div class="thankyou-card">
+                <div class="thankyou-icon">✓</div>
+                <h3 class="thankyou-title">Profile Updated!</h3>
+                <p class="thankyou-message" id="thankYouMessageText">
+                    Thank you, [Customer Name]! Your profile has been updated successfully.
+                </p>
+                <div class="modal-actions center-align">
+                    <button type="button" class="btn btn-primary btn-ok" id="closeThankYouBtn">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- ADD NEW BOOKING MODAL (EXPERIMENT 3 JSON DIRECT)        -->
+    <!-- ======================================================= -->
+    <div id="addBookingModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+        <div class="modal-box modal-box-large">
+            <div class="modal-header">
+                <h3>Add New Registration (Experiment-3 JSON)</h3>
+                <button type="button" class="close-btn" id="closeAddModalBtn" aria-label="Close">&times;</button>
+            </div>
+
+            <form id="addBookingForm" class="modal-form" novalidate>
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="addCustomerName">Customer Name <span class="required">*</span></label>
+                        <input type="text" id="addCustomerName" required placeholder="e.g. Rahul Verma">
+                    </div>
+
+                    <div class="form-group flex-1">
+                        <label for="addPhone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="addPhone" required placeholder="10-digit number (e.g. 9876543210)" maxlength="15">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="addHallLength">Hall Length (ft)</label>
+                        <input type="number" id="addHallLength" min="1" step="0.1" value="40" placeholder="Length">
+                    </div>
+
+                    <div class="form-group flex-1">
+                        <label for="addHallBreadth">Hall Breadth (ft)</label>
+                        <input type="number" id="addHallBreadth" min="1" step="0.1" value="30" placeholder="Breadth">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="addNumberOfTables">Number of Tables</label>
+                        <input type="number" id="addNumberOfTables" min="1" value="5" placeholder="e.g. 5">
+                    </div>
+
+                    <div class="form-group flex-1">
+                        <label for="addChairsPerTable">Chairs per Table</label>
+                        <input type="number" id="addChairsPerTable" min="1" value="6" placeholder="e.g. 6">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="addEventDate">Booking Date</label>
+                        <input type="date" id="addEventDate">
+                    </div>
+
+                    <div class="form-group flex-1">
+                        <label for="addTableShape">Table Shape</label>
+                        <select id="addTableShape">
+                            <option value="round">Round</option>
+                            <option value="square">Square</option>
+                            <option value="rectangular">Rectangular</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="addRemarks">Remarks</label>
+                    <select id="addRemarks">
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-save" id="saveAddBtn">Add to Experiment-3 JSON</button>
+                    <button type="button" class="btn btn-secondary" id="cancelAddBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- EXPERIMENT 4: REACT.JS STATE & PROPS ROOT CONTAINER     -->
+    <!-- ======================================================= -->
+    <div id="reactUpdateNotificationRoot"></div>
+
+    <!-- React 18 & ReactDOM 18 (Local Offline-First Scripts) -->
+    <script src="react.development.js"></script>
+    <script src="react-dom.development.js"></script>
+
+    <!-- Experiment 4 React.js Logic (Module 4 PPT Slide 13 & 15) -->
+    <script src="experiment4-react.js"></script>
+
+    <script src="admin.js"></script>
+</body>
+</html>

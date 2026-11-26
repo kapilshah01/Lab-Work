@@ -1,0 +1,161 @@
+[
+  {
+    "customerId": "CUST-00001",
+    "customerName": "Kapil Shah",
+    "phone": "9876543210",
+    "hallDimension": {
+      "length": 50,
+      "breadth": 40
+    },
+    "tables": 1,
+    "chairsPerTable": 8,
+    "totalChairs": 8,
+    "eventDate": "2026-11-01",
+    "tableShape": "round",
+    "remarks": "Yes",
+    "layout": {
+      "hallLength": 30,
+      "hallBreadth": 20,
+      "numberOfTables": 5,
+      "chairsPerTable": 8,
+      "totalChairs": 40,
+      "tableShape": "round",
+      "columns": 3,
+      "rows": 2
+    },
+    "createdAt": "2026-11-13T07:09:53.605Z",
+    "editCount": 1,
+    "updatedAt": "2026-11-13T07:12:52.587Z"
+  },
+  {
+    "customerId": "CUST-00002",
+    "customerName": "Anita Sharma",
+    "phone": "9812233455",
+    "hallDimension": {
+      "length": 40,
+      "breadth": 25
+    },
+    "tables": 6,
+    "chairsPerTable": 6,
+    "totalChairs": 36,
+    "eventDate": "2026-11-02",
+    "tableShape": "rectangular",
+    "remarks": "No",
+    "layout": {
+      "hallLength": 40,
+      "hallBreadth": 25,
+      "numberOfTables": 6,
+      "chairsPerTable": 6,
+      "totalChairs": 36,
+      "tableShape": "rectangular",
+      "columns": 3,
+      "rows": 2
+    },
+    "createdAt": "2026-11-13T07:09:53.606Z",
+    "editCount": 0,
+    "updatedAt": "2026-11-16T16:52:08.790Z"
+  },
+  {
+    "customerId": "CUST-00003",
+    "customerName": "Rahul Verma",
+    "phone": "9845112233",
+    "hallDimension": {
+      "length": 35,
+      "breadth": 20
+    },
+    "tables": 4,
+    "chairsPerTable": 10,
+    "totalChairs": 40,
+    "eventDate": "2026-11-03",
+    "tableShape": "square",
+    "remarks": "Yes",
+    "layout": {
+      "hallLength": 35,
+      "hallBreadth": 20,
+      "numberOfTables": 4,
+      "chairsPerTable": 10,
+      "totalChairs": 40,
+      "tableShape": "square",
+      "columns": 2,
+      "rows": 2
+    },
+    "createdAt": "2026-11-13T07:09:53.606Z"
+  },
+  {
+    "customerId": "CUST-00004",
+    "customerName": "Pooja Hegde",
+    "phone": "9899221100",
+    "hallDimension": {
+      "length": 50,
+      "breadth": 30
+    },
+    "tables": 8,
+    "chairsPerTable": 6,
+    "totalChairs": 48,
+    "eventDate": "2026-11-04",
+    "tableShape": "round",
+    "remarks": "No",
+    "layout": {
+      "hallLength": 50,
+      "hallBreadth": 30,
+      "numberOfTables": 8,
+      "chairsPerTable": 6,
+      "totalChairs": 48,
+      "tableShape": "round",
+      "columns": 4,
+      "rows": 2
+    },
+    "createdAt": "2026-11-13T07:09:53.606Z"
+  },
+  {
+    "customerId": "CUST-00005",
+    "customerName": "Arjun Reddy",
+    "phone": "9741556677",
+    "hallDimension": {
+      "length": 45,
+      "breadth": 25
+    },
+    "tables": 7,
+    "chairsPerTable": 8,
+    "totalChairs": 56,
+    "eventDate": "2026-11-05",
+    "tableShape": "rectangular",
+    "remarks": "Yes",
+    "layout": {
+      "hallLength": 45,
+      "hallBreadth": 25,
+      "numberOfTables": 7,
+      "chairsPerTable": 8,
+      "totalChairs": 56,
+      "tableShape": "rectangular",
+      "columns": 4,
+      "rows": 2
+    },
+    "createdAt": "2026-11-13T07:09:53.606Z"
+  },
+  {
+    "customerId": "CUST-00006",
+    "customerName": "Nasim Mausi",
+    "phone": "9876776767",
+    "hallDimension": {
+      "length": 30,
+      "breadth": 20
+    },
+    "tables": 5,
+    "chairsPerTable": 8,
+    "eventDate": "2026-11-19",
+    "tableShape": "round",
+    "remarks": "Yes",
+    "layout": {
+      "hallLength": 30,
+      "hallBreadth": 20,
+      "numberOfTables": 5,
+      "chairsPerTable": 8,
+      "totalChairs": 40,
+      "tableShape": "round",
+      "columns": 3,
+      "rows": 2
+    },
+    "createdAt": "2026-11-16T17:08:02.799Z"
+  }
+]
